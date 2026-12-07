@@ -21,5 +21,8 @@ export const getAuthToken = () => {
  */
 export const getAuthHeaders = () => {
     const token = getAuthToken();
-    return token ? { 'Authorization': `Bearer ${token}` } : {};
+    return {
+        'ngrok-skip-browser-warning': 'true',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+    };
 };
