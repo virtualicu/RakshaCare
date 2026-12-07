@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Activity, Users, Calendar, Clock, ArrowUpRight, Plus } from 'lucide-react';
+import { Activity, Users, Calendar, Clock, ArrowUpRight, Plus, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import VitalsMonitor from './VitalsMonitor';

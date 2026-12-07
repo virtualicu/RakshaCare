@@ -13,6 +13,7 @@ class SocketService {
             cors: {
                 origin: allowedOrigins,
                 methods: ["GET", "POST"],
+                allowedHeaders: ["Content-Type", "Authorization", "ngrok-skip-browser-warning"],
                 credentials: true
             }
         });
