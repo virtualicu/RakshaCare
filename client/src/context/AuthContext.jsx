@@ -16,10 +16,7 @@ export const AuthProvider = ({ children }) => {
             
             // Sync with backend to get latest name/role/avatar
             fetch(`${API_URL}/api/auth/profile`, {
-                headers: {
-                    'Authorization': `Bearer ${parsed.token}`,
-                    'ngrok-skip-browser-warning': 'true',
-                }
+                headers: { 'Authorization': `Bearer ${parsed.token}` }
             })
             .then(res => {
                 if(res.ok) return res.json();
@@ -39,10 +36,7 @@ export const AuthProvider = ({ children }) => {
         try {
             const response = await fetch(`${API_URL}/api/auth/login`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'ngrok-skip-browser-warning': 'true',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(userData)
             });
 
@@ -65,10 +59,7 @@ export const AuthProvider = ({ children }) => {
         try {
             const response = await fetch(`${API_URL}/api/auth/register`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'ngrok-skip-browser-warning': 'true',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(userData)
             });
 

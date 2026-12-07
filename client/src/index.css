@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --vicu-soft-blue: #DCECF5;
+  --vicu-sage-green: #DDE9DC;
+  --vicu-white: #FFFFFF;
+  --vicu-warm-white: #F7F5EF;
+  --vicu-dark-slate: #34495E;
+  --vicu-secondary-text: #64748B;
+  --vicu-critical-red: #DC5252;
+  --vicu-border: rgba(52, 73, 94, 0.1);
+}
+
+@theme {
+  --color-soft-blue: #DCECF5;
+  --color-sage-green: #DDE9DC;
+  --color-warm-white: #F7F5EF;
+  --color-dark-slate: #34495E;
+  --color-secondary-text: #64748B;
+  --color-critical-red: #DC5252;
+  --color-medical-primary: #34495E;
+  --color-medical-cyan: #DCECF5;
+  --color-medical-critical: #DC5252;
+}
+
+body {
+  font-family: 'Inter', 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #F7F5EF;
+  color: #34495E;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid #34495E;
+  outline-offset: 2px;
+}
+
+.vicu-card {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid rgba(52, 73, 94, 0.1);
+  box-shadow: 0 4px 18px rgba(52, 73, 94, 0.05);
+}
+
+.vicu-card-sage {
+  background-color: #DDE9DC;
+  border-radius: 16px;
+  border: 1px solid rgba(52, 73, 94, 0.1);
+  box-shadow: 0 4px 16px rgba(52, 73, 94, 0.04);
+}
+
+.vicu-card-blue {
+  background-color: #DCECF5;
+  border-radius: 16px;
+  border: 1px solid rgba(52, 73, 94, 0.1);
+  box-shadow: 0 4px 16px rgba(52, 73, 94, 0.04);
+}
+
+/* Custom Scrollbar for Light Theme */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Subtle pulse animation for critical alerts */
+@keyframes critical-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 82, 82, 0.35); }
+  70% { box-shadow: 0 0 0 10px rgba(220, 82, 82, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 82, 82, 0); }
+}
+
+.animate-critical-pulse {
+  animation: critical-pulse 2s infinite;
+}

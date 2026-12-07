@@ -17,9 +17,6 @@ export const SocketProvider = ({ children }) => {
             // Initialize socket with reconnection logic and JWT Auth
             const newSocket = io(API_URL, {
                 auth: { token },
-                extraHeaders: {
-                    'ngrok-skip-browser-warning': 'true',
-                },
                 reconnection: true,
                 reconnectionAttempts: Infinity,
                 reconnectionDelay: 2000,
