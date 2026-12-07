@@ -66,7 +66,7 @@ const PatientDetailsPage = () => {
     const handleAddRecord = async (e) => {
         e.preventDefault();
         try {
-            const API_URL = `${window.location.protocol}//${window.location.hostname}:5002`;
+            const API_URL = import.meta.env.VITE_API_URL || `${window.location.protocol}//${window.location.hostname}:5002`;
             const res = await fetch(`${API_URL}/api/records`, {
                 method: 'POST',
                 headers: { 
