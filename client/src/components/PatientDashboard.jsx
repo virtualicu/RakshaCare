@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'; // Refined for HMR
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
+import { subscribeFrontendVitals } from '../utils/frontendVitalsEngine';
 import { 
     Calendar, 
     Plus, 
@@ -136,6 +137,10 @@ const PatientDashboard = () => {
         if (!socket || !patientRecord?._id) return;
 
         socket.emit('join_patient_room', { patientId: patientRecord._id, user: { name: user?.name, role: 'Patient' } });
+    }, [socket, patientRecord?._id, user?.name]);
+
+    useEffect(() => {
+        if (!patientRecord?._id) return;
 
         const handleVitals = (data) => {
             if (data.patientId === patientRecord._id) {
@@ -150,12 +155,8 @@ const PatientDashboard = () => {
             }
         };
 
-        socket.on('vitals_update', handleVitals);
-        return () => {
-            socket.off('vitals_update');
-            // We don't have a specific leave event in socketManager, but disconnecting from specific callbacks is enough
-        };
-    }, [socket, patientRecord]);
+        return subscribeFrontendVitals(patientRecord._id, handleVitals);
+    }, [patientRecord?._id]);
 
     const activeVisit = appointments.find(a => a.status === 'In Progress');
 

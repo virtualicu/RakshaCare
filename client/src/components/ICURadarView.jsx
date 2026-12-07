@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Radar, Activity, TriangleAlert } from 'lucide-react';
 import { useSocket } from '../context/SocketContext';
+import { subscribeFrontendVitals } from '../utils/frontendVitalsEngine';
 
 // Enum matched from server
 const SYSTEM_STATE = {
@@ -32,17 +33,6 @@ const ICURadarView = ({ patients }) => {
 
     useEffect(() => {
         if (!socket) return;
-        
-        const handleVitals = (data) => {
-            setPatientStates(prev => ({
-                ...prev,
-                [data.patientId]: {
-                    state: data.systemState || SYSTEM_STATE.NORMAL,
-                    heartRate: data.heartRate,
-                    spo2: data.spo2
-                }
-            }));
-        };
 
         const handleSos = (data) => {
             setPatientStates(prev => ({
@@ -54,14 +44,28 @@ const ICURadarView = ({ patients }) => {
             }));
         };
 
-        socket.on('vitals_update', handleVitals);
         socket.on('sos_emergency_triggered', handleSos);
 
         return () => {
-            socket.off('vitals_update', handleVitals);
             socket.off('sos_emergency_triggered', handleSos);
         };
     }, [socket]);
+
+    const patientIdsKey = (patients || []).map(p => p._id).join(',');
+    useEffect(() => {
+        if (!patientIdsKey) return;
+        const ids = patientIdsKey.split(',').filter(Boolean);
+        return subscribeFrontendVitals(ids, (data) => {
+            setPatientStates(prev => ({
+                ...prev,
+                [data.patientId]: {
+                    state: data.systemState || SYSTEM_STATE.NORMAL,
+                    heartRate: data.heartRate,
+                    spo2: data.spo2
+                }
+            }));
+        });
+    }, [patientIdsKey]);
 
     const getRenderProps = (state) => {
         switch (state) {

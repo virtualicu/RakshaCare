@@ -4,6 +4,7 @@ import { Heart, Activity, Thermometer, Wind, MonitorDot, Users, BrainCircuit, Lo
 import { getAuthHeaders } from '../utils/authToken';
 import ECGWaveform from './ECGWaveform';
 import VitalsChart from './charts/VitalsChart';
+import { subscribeFrontendVitals } from '../utils/frontendVitalsEngine';
 
 const VitalCard = ({ icon: Icon, label, value, unit, status }) => {
     const isCritical = status === 'critical';
@@ -114,35 +115,29 @@ const VitalsMonitor = ({ patientId }) => {
     };
 
     useEffect(() => {
-        if (!socket || !selectedPatientId) return;
-
-        socket.emit('join_patient_room', { patientId: selectedPatientId, user: { name: 'Doctor Monitor' } });
+        if (!selectedPatientId) return;
 
         const handleVitalsUpdate = (data) => {
             if (data.patientId === selectedPatientId) {
                 setVitals(data);
-                
+
                 setHistory(prev => {
                     const timestamp = new Date().toISOString();
                     return {
                         heartRate: [...prev.heartRate, { timestamp, heartRate: data.heartRate }].slice(-30),
                         spo2: [...prev.spo2, { timestamp, spo2: data.spo2 }].slice(-30),
-                        bp: [...prev.bp, { 
-                            timestamp, 
-                            systolic: data.systolic, 
-                            diastolic: data.diastolic 
+                        bp: [...prev.bp, {
+                            timestamp,
+                            systolic: data.systolic,
+                            diastolic: data.diastolic
                         }].slice(-30)
                     };
                 });
             }
         };
 
-        socket.on('vitals_update', handleVitalsUpdate);
-
-        return () => {
-            socket.off('vitals_update', handleVitalsUpdate);
-        };
-    }, [socket, selectedPatientId]);
+        return subscribeFrontendVitals(selectedPatientId, handleVitalsUpdate);
+    }, [selectedPatientId]);
 
     if (loading) return (
         <div className="h-64 flex flex-col items-center justify-center gap-4 text-[#34495E]">

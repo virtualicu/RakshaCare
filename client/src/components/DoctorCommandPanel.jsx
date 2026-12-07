@@ -13,6 +13,7 @@ import {
 import { useSocket } from '../context/SocketContext';
 import { getAuthHeaders } from '../utils/authToken';
 import ChatWindow from './ChatWindow';
+import { subscribeFrontendVitals } from '../utils/frontendVitalsEngine';
 import { useNavigate } from 'react-router-dom';
 import EmergencyPopup from './EmergencyPopup';
 
@@ -93,23 +94,6 @@ const DoctorCommandPanel = () => {
                 }));
             });
             socket.on('appointment_notification', () => fetchData());
-            
-            socket.on('vitals_update', (data) => {
-                setActivePatients(prev => 
-                    prev.map(p => p._id === data.patientId 
-                        ? { ...p, vitals: { 
-                            heartRate: data.heartRate, 
-                            spo2: data.spo2, 
-                            bpSystolic: data.systolic, 
-                            bpDiastolic: data.diastolic,
-                            temperature: data.temperature,
-                            respiratoryRate: data.respiratoryRate,
-                            systemState: data.systemState
-                          }} 
-                        : p
-                    )
-                );
-            });
 
             socket.on('sos_emergency_triggered', (data) => {
                 setSosAlert(data);
@@ -120,11 +104,35 @@ const DoctorCommandPanel = () => {
             if (socket) {
                 socket.off('risk_prediction');
                 socket.off('appointment_notification');
-                socket.off('vitals_update');
                 socket.off('sos_emergency_triggered');
             }
         };
     }, [socket, API_URL]);
+
+    const activePatientIdsKey = activePatients.map(p => p._id).join(',');
+    useEffect(() => {
+        if (!activePatientIdsKey) return;
+        const ids = activePatientIdsKey.split(',').filter(Boolean);
+        return subscribeFrontendVitals(ids, (data) => {
+            setActivePatients(prev =>
+                prev.map(p => p._id === data.patientId
+                    ? {
+                        ...p,
+                        vitals: {
+                            heartRate: data.heartRate,
+                            spo2: data.spo2,
+                            bpSystolic: data.systolic,
+                            bpDiastolic: data.diastolic,
+                            temperature: data.temperature,
+                            respiratoryRate: data.respiratoryRate,
+                            systemState: data.systemState
+                        }
+                    }
+                    : p
+                )
+            );
+        });
+    }, [activePatientIdsKey]);
 
     const joinedRoomsRef = useRef(new Set());
 

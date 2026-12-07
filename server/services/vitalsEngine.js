@@ -97,8 +97,7 @@ class VitalsEngine {
                 this.activePatients.set(pId, v);
                 const currentVitals = { ...v, patientId: pId, timestamp: Date.now() };
 
-                // Emit to the patient's standardized telemetry room (prefixed with "patient:")
-                io.to(`patient:${pId}`).emit('vitals_update', currentVitals);
+                // Vitals are iterated directly on the frontend; do not emit vitals_update over socket/API.
 
                 // Check critical thresholds against doctor preferences
                 this.analyzeRiskAndAlert(patient, currentVitals, doctors, io);

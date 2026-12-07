@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { useSoundEngine } from '../hooks/useSoundEngine';
 import ECGWaveform from './ECGWaveform';
 import ICURadarView from './ICURadarView';
+import { subscribeFrontendVitals } from '../utils/frontendVitalsEngine';
 
 const DigitalTwinCard = ({ patient, vitals, riskData, aiInsight, isChecking, onCheckVitals, onEmergency, onCall }) => {
     
@@ -191,10 +192,6 @@ const LiveICUCommandCenter = () => {
             socket.emit('join_patient_room', { patientId: p._id, user: { name: 'Command Center' } });
         });
 
-        const handleVitals = (data) => {
-            setLiveVitals(prev => ({ ...prev, [data.patientId]: data }));
-        };
-
         const handleRisk = (data) => {
             setRiskScores(prev => ({
                 ...prev,
@@ -221,18 +218,25 @@ const LiveICUCommandCenter = () => {
             );
         };
 
-        socket.on('vitals_update', handleVitals);
         socket.on('risk_prediction', handleRisk);
         socket.on('vital_alert', handleVitalAlert);
         socket.on('sos_emergency_triggered', handleEmergency);
 
         return () => {
-            socket.off('vitals_update', handleVitals);
             socket.off('risk_prediction', handleRisk);
             socket.off('vital_alert', handleVitalAlert);
             socket.off('sos_emergency_triggered', handleEmergency);
         };
     }, [socket, patients]);
+
+    const patientIdsKey = patients.map(p => p._id).join(',');
+    useEffect(() => {
+        if (!patientIdsKey) return;
+        const ids = patientIdsKey.split(',').filter(Boolean);
+        return subscribeFrontendVitals(ids, (data) => {
+            setLiveVitals(prev => ({ ...prev, [data.patientId]: data }));
+        });
+    }, [patientIdsKey]);
 
     if (loading) return (
         <div className="h-[80vh] flex flex-col items-center justify-center bg-slate-50 gap-4">
