@@ -63,7 +63,7 @@ const AITriageModal = ({ onClose }) => {
                         </div>
                         <div>
                             <h2 className="text-2xl font-black text-slate-800 tracking-tight">AI Symptom Triage</h2>
-                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Powered by Virtual ICU Intelligence</p>
+                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Powered by RakshaCare Intelligence</p>
                         </div>
                     </div>
                     <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-800 hover:bg-slate-200 rounded-xl transition-colors"><X size={24} /></button>

@@ -67,10 +67,10 @@ const AuthPage = () => {
                             </div>
                         </div>
                         <h1 className="text-3xl font-bold text-[#34495E] tracking-tight mb-1.5">
-                            Virtual<span className="font-semibold text-[#64748B]">ICU</span>
+                            Raksha<span className="font-semibold text-[#64748B]">Care</span>
                         </h1>
                         <p className="text-sm font-medium text-[#64748B]">
-                            {isLogin ? "Sign in to access your care portal" : "Create your VirtualICU account"}
+                            {isLogin ? "Sign in to access your care portal" : "Create your RakshaCare account"}
                         </p>
                     </div>
 
@@ -147,7 +147,7 @@ const AuthPage = () => {
 
                     <div className="mt-8 text-center text-[#64748B] text-sm">
                         <p>
-                            {isLogin ? "New to VirtualICU? " : "Already have an account? "}
+                            {isLogin ? "New to RakshaCare? " : "Already have an account? "}
                             <button
                                 onClick={toggleMode}
                                 className="text-[#34495E] hover:underline font-semibold ml-1"
@@ -170,7 +170,7 @@ const AuthPage = () => {
                         <p className="text-[#34495E]/80 text-base leading-relaxed">
                             {isLogin
                                 ? "Monitor live vital signs, connect with your care team over video, and review your health records in one clear place."
-                                : "Join patients and clinicians using VirtualICU for continuous vital tracking, consultations, and timely care."}
+                                : "Join patients and clinicians using RakshaCare for continuous vital tracking, consultations, and timely care."}
                         </p>
                         <div className="grid grid-cols-3 gap-3 pt-4">
                             <div className="bg-white/85 rounded-[14px] p-3.5 border border-[#34495E]/10 text-center">

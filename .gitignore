@@ -24,4 +24,6 @@ SAMPLE_LOGIN_INFO.txt
 .DS_Store
 .vscode/
 .idea/
+.agents/
+.archify/
 

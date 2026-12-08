@@ -17,7 +17,7 @@ export default function AdminSidebar({ activeTab, setActiveTab }) {
     <div className="hidden md:flex w-[260px] bg-[#DCECF5] flex-col h-screen overflow-hidden z-20 shrink-0 border-r border-[#34495E]/10">
       <div className="p-7 border-b border-[#34495E]/10">
         <h1 className="text-2xl font-bold text-[#34495E] tracking-tight leading-none">
-            Virtual<span className="font-semibold text-[#64748B]">ICU</span>
+            Raksha<span className="font-semibold text-[#64748B]">Care</span>
         </h1>
         <p className="text-xs font-medium text-[#64748B] mt-1.5">Administration Portal</p>
       </div>
@@ -40,7 +40,7 @@ export default function AdminSidebar({ activeTab, setActiveTab }) {
       
       <div className="p-5 border-t border-[#34495E]/10">
         <div className="text-xs font-medium text-[#64748B] text-center">
-            VirtualICU Admin
+            RakshaCare Admin
         </div>
       </div>
     </div>

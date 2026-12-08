@@ -70,7 +70,7 @@ const Navbar = () => {
                                 <HeartPulse size={20} />
                             </div>
                             <span className="text-xl font-bold tracking-tight text-[#34495E] hidden sm:block">
-                                Virtual<span className="font-semibold text-[#64748B]">ICU</span>
+                                Raksha<span className="font-semibold text-[#64748B]">Care</span>
                             </span>
                         </div>
 
